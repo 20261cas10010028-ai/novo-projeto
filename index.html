@@ -23,15 +23,15 @@
 
       <div class="collapse navbar-collapse" id="navbarMain">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Início</a></li>
-          <li class="nav-item"><a class="nav-link" href="#iluminacao">Iluminação</a></li>
-          <li class="nav-item"><a class="nav-link" href="#seguranca">Segurança</a></li>
-          <li class="nav-item"><a class="nav-link" href="#energia">Energia</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#materia-principal" onclick="filtrarCards('todos')">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="#materia-principal" onclick="filtrarCards('iluminacao')">Iluminação</a></li>
+          <li class="nav-item"><a class="nav-link" href="#materia-principal" onclick="filtrarCards('seguranca')">Segurança</a></li>
+          <li class="nav-item"><a class="nav-link" href="#materia-principal" onclick="filtrarCards('energia')">Energia</a></li>
           <li class="nav-item"><a class="nav-link" href="#sobre">Sobre</a></li>
         </ul>
 
-        <form class="d-flex me-2" role="search">
-          <input class="form-control me-2" type="search" placeholder="Pesquisar..." aria-label="Pesquisar">
+        <form class="d-flex me-2" role="search" id="formPesquisa">
+          <input class="form-control me-2" type="search" id="inputPesquisa" placeholder="Pesquisar..." aria-label="Pesquisar">
           <button class="btn btn-outline-info" type="submit">Pesquisar</button>
         </form>
 
@@ -53,7 +53,7 @@
       <span class="badge bg-info text-dark mb-3 px-3 py-2">Destaque da Semana</span>
       <h1 class="display-4 fw-bold">Quadro elétrico inteligente: o primeiro passo para automatizar a sua casa</h1>
       <p class="lead d-none d-md-block">Antes de qualquer app ou assistente de voz, é a instalação elétrica que decide o que a sua casa pode realmente fazer. Veja por onde começar.</p>
-      <a href="#materia-principal" class="btn btn-info btn-lg mt-2">Ler mais</a>
+      <a href="#materia-principal" class="btn btn-info btn-lg mt-2" onclick="filtrarCards('todos')">Ler mais</a>
     </div>
   </section>
 
@@ -64,11 +64,15 @@
       <!-- COLUNA PRINCIPAL: NOTÍCIAS -->
       <div class="col-lg-8">
         <h2 class="border-bottom border-info border-3 pb-2 mb-4">Últimas Notícias</h2>
+        <p class="text-muted small" id="avisoPesquisa" style="display:none;">
+          Resultados para: <strong id="termoPesquisado"></strong>
+          <a href="#" class="ms-2" onclick="limparPesquisa(); return false;">Limpar pesquisa</a>
+        </p>
 
-        <div class="row g-4">
+        <div class="row g-4" id="grid-noticias">
 
-          <!-- Card 1 -->
-          <div class="col-md-6">
+          <!-- Card 1 - Disjuntores -->
+          <div class="col-md-6" data-categoria="seguranca" data-search="disjuntor disjuntores instalacao quadro eletrico circuito">
             <div class="card h-100 shadow-sm">
               <img src="images.jpg" class="card-img-top" alt="Quadro elétrico com disjuntores inteligentes">
               <div class="card-body d-flex flex-column">
@@ -80,34 +84,34 @@
             </div>
           </div>
 
-          <!-- Card 2 -->
-          <div class="col-md-6">
+          <!-- Card 2 - Interruptores -->
+          <div class="col-md-6" data-categoria="iluminacao" data-search="interruptor interruptores iluminacao luz luzes dimmer">
             <div class="card h-100 shadow-sm">
               <img src="interruptores.jpeg" class="card-img-top" alt="Interruptor inteligente de parede">
               <div class="card-body d-flex flex-column">
                 <span class="badge bg-secondary mb-2 align-self-start">Iluminação</span>
                 <h5 class="card-title">Interruptor inteligente sem fio neutro: vale a pena?</h5>
                 <p class="card-text">Casas antigas nem sempre têm neutro na caixa de parede. Veja as alternativas disponíveis.</p>
-               <a href="articles/interruptores.html" class="btn btn-outline-dark mt-auto">Ler artigo</a>
+                <a href="articles/interruptores.html" class="btn btn-outline-dark mt-auto">Ler artigo</a>
               </div>
             </div>
           </div>
 
-          <!-- Card 3 -->
-          <div class="col-md-6">
+          <!-- Card 3 - Câmaras -->
+          <div class="col-md-6" data-categoria="seguranca" data-search="camera cameras seguranca vigilancia sensor presenca monitoramento">
             <div class="card h-100 shadow-sm">
-              <img src="Camera.jpeg" class="card-img-top" alt="Sensor de presença instalado no teto">
+              <img src="Camera.jpeg" class="card-img-top" alt="Câmara de segurança inteligente com sensor de movimento">
               <div class="card-body d-flex flex-column">
-                <span class="badge bg-secondary mb-2 align-self-start">cameras</span>
-                <h5 class="card-title">cameras com Sensores de presença, controle total pelo celular </h5>
-                <p class="card-text">monitore sua casa de forma inteligente com cameras que detectam movimento e permitem controle remoto.</p>
+                <span class="badge bg-secondary mb-2 align-self-start">Câmaras</span>
+                <h5 class="card-title">Câmaras com sensores de presença, controle total pelo celular</h5>
+                <p class="card-text">Monitore sua casa de forma inteligente com câmaras que detectam movimento e permitem controle remoto.</p>
                 <a href="articles/cameras.html" class="btn btn-outline-dark mt-auto">Ler artigo</a>
               </div>
             </div>
           </div>
 
-          <!-- Card 4 -->
-          <div class="col-md-6">
+          <!-- Card 4 - Painel Central -->
+          <div class="col-md-6" data-categoria="energia" data-search="painel central energia conectividade hub automacao">
             <div class="card h-100 shadow-sm">
               <img src="painelcentralInteligente.jpeg" class="card-img-top" alt="Hub central de automação residencial">
               <div class="card-body d-flex flex-column">
@@ -119,8 +123,8 @@
             </div>
           </div>
 
-          <!-- Card 5 -->
-          <div class="col-md-6">
+          <!-- Card 5 - Fechaduras -->
+          <div class="col-md-6" data-categoria="seguranca" data-search="fechadura fechaduras seguranca porta tranca">
             <div class="card h-100 shadow-sm">
               <img src="fechadurainteligente.jpeg" class="card-img-top" alt="Motor de portão automatizado">
               <div class="card-body d-flex flex-column">
@@ -132,8 +136,8 @@
             </div>
           </div>
 
-          <!-- Card 6 -->
-          <div class="col-md-6">
+          <!-- Card 6 - Portões -->
+          <div class="col-md-6" data-categoria="seguranca" data-search="portao portoes seguranca motor gate">
             <div class="card h-100 shadow-sm">
               <img src="portao.jpeg" class="card-img-top" alt="Monitor de consumo de energia residencial">
               <div class="card-body d-flex flex-column">
@@ -255,6 +259,71 @@
 
   <!-- Bootstrap 5 JS Bundle (CDN) -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Filtro de categorias da navbar + busca por palavra-chave -->
+  <script>
+    // Remove acentos e coloca em minúsculas, para a comparação não falhar por causa de ç, ã, á etc.
+    function normalizarTexto(txt) {
+      return txt
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .trim();
+    }
+
+    // Usado pelos links da navbar (Início, Iluminação, Segurança, Energia)
+    function filtrarCards(categoria) {
+      limparAvisoPesquisa();
+      document.querySelectorAll('#grid-noticias > [data-categoria]').forEach(function (card) {
+        if (categoria === 'todos' || card.dataset.categoria === categoria) {
+          card.classList.remove('d-none');
+        } else {
+          card.classList.add('d-none');
+        }
+      });
+    }
+
+    function limparAvisoPesquisa() {
+      document.getElementById('avisoPesquisa').style.display = 'none';
+    }
+
+    function limparPesquisa() {
+      document.getElementById('inputPesquisa').value = '';
+      filtrarCards('todos');
+    }
+
+    // Busca por palavra-chave na barra de pesquisa
+    document.getElementById('formPesquisa').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var termoOriginal = document.getElementById('inputPesquisa').value;
+      var termo = normalizarTexto(termoOriginal);
+
+      if (!termo) {
+        filtrarCards('todos');
+        return;
+      }
+
+      var encontrouAlgum = false;
+
+      document.querySelectorAll('#grid-noticias > [data-search]').forEach(function (card) {
+        var chaves = normalizarTexto(card.dataset.search);
+        if (chaves.indexOf(termo) !== -1) {
+          card.classList.remove('d-none');
+          encontrouAlgum = true;
+        } else {
+          card.classList.add('d-none');
+        }
+      });
+
+      var aviso = document.getElementById('avisoPesquisa');
+      document.getElementById('termoPesquisado').textContent = encontrouAlgum
+        ? '"' + termoOriginal + '"'
+        : '"' + termoOriginal + '" (nenhum artigo encontrado)';
+      aviso.style.display = 'block';
+
+      document.getElementById('materia-principal').scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
 </body>
 </html>
 <!-- Comentário: utilizei copy/paste de uma IA (assistente de IA) para gerar/apoiar este código. -->
